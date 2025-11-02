@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentra - Documentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Set up custom Tailwind colors inspired by Discord's dark theme
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'discord-bg': '#1e2124', /* Darker background */
+                        'discord-card': '#282b30', /* Slightly lighter card */
+                        'sentra-primary': '#7289da', /* Discord Blurple */
+                        'sentra-secondary': '#43b581', /* Success Green */
+                        'sentra-text': '#f6f6f7', /* Near white */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensures smooth scrolling for navigation links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-discord-bg text-sentra-text font-sans min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-discord-card shadow-xl border-b border-sentra-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg class="w-7 h-7 text-sentra-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                <h1 class="text-2xl font-bold text-white tracking-wider"><a href="index.html">Sentra</a></h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-lg">
+                <a href="index.html#features" class="hover:text-sentra-primary transition duration-300">Features</a>
+                <a href="index.html#stats" class="hover:text-sentra-primary transition duration-300">Community</a>
+                <a href="index.html#support" class="hover:text-sentra-primary transition duration-300">Support</a>
+            </nav>
+            
+            <div class="md:hidden">
+                <a href="https://discord.com/oauth2/authorize?client_id=1432828439034859615&permissions=8&scope=bot%20applications.commands" target="_blank"
+                    class="py-2 px-4 bg-sentra-secondary hover:bg-opacity-80 text-discord-card font-semibold rounded-lg shadow-md transition duration-300 transform hover:scale-105">
+                    Invite
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12 md:py-20">
+        <div class="max-w-4xl mx-auto px-4 bg-discord-card p-8 md:p-12 rounded-xl shadow-2xl">
+            <h2 class="text-4xl font-extrabold mb-4 text-sentra-primary border-b border-gray-700 pb-2">Sentra Official Documentation</h2>
+            <p class="text-lg text-gray-400 mb-10">Your guide to setting up and mastering all of Sentra's features.</p>
+
+            <div class="space-y-10">
+                
+                <div class="p-6 bg-discord-bg rounded-lg border-l-4 border-sentra-secondary">
+                    <h3 class="text-2xl font-semibold text-white mb-3">🚀 Getting Started</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li><a href="#" class="hover:text-sentra-primary">Inviting Sentra (The Authorization Process)</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Setting the Default Prefix and Log Channel</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Required Discord Permissions Check</a></li>
+                    </ul>
+                </div>
+                
+                <div class="p-6 bg-discord-bg rounded-lg border-l-4 border-sentra-primary">
+                    <h3 class="text-2xl font-semibold text-white mb-3">🛡️ Moderation Module</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li><a href="#" class="hover:text-sentra-primary">Automatic Filters and Anti-Spam</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Using <code class="bg-discord-card px-1 rounded text-sm">/warn</code> and Incident Logging</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Setting Up Mute and Timeout Roles</a></li>
+                    </ul>
+                </div>
+                
+                <div class="p-6 bg-discord-bg rounded-lg border-l-4 border-sentra-secondary">
+                    <h3 class="text-2xl font-semibold text-white mb-3">⚙️ Utility & Customization</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li><a href="#" class="hover:text-sentra-primary">Creating Advanced Embeds with JSON</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Persistent Role Reaction Menus</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Configuring Welcome and Farewell Messages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="p-6 bg-discord-bg rounded-lg border-l-4 border-sentra-primary">
+                    <h3 class="text-2xl font-semibold text-white mb-3">💰 Engagement and Economy</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-300 ml-4">
+                        <li><a href="#" class="hover:text-sentra-primary">The Daily and Reputation System</a></li>
+                        <li><a href="#" class="hover:text-sentra-primary">Economy Commands (<code class="bg-discord-card px-1 rounded text-sm">/balance</code>, <code class="bg-discord-card px-1 rounded text-sm">/shop</code>)</a></li>
+                    </ul>
+                </div>
+                
+            </div>
+
+            <div class="mt-12 text-center pt-8 border-t border-gray-700">
+                <p class="text-gray-400">Can't find what you need? Join our Support Server!</p>
+                <a href="https://discord.gg/6tqvCmndry" target="_blank" class="inline-block mt-4 py-2 px-6 text-lg font-semibold bg-sentra-secondary hover:bg-opacity-90 text-discord-card rounded-lg transition duration-300">
+                    Join Support
+                </a>
+            </div>
+            
+        </div>
+    </main>
+
+    <footer class="bg-discord-bg py-8 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left md:flex justify-between items-center text-gray-400 text-sm">
+            <p>&copy; 2025 Sentra Bot. All rights reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-6">
+                <a href="https://discord.gg/6tqvCmndry" target="_blank" class="hover:text-sentra-primary transition duration-300">Support Server</a>
+                <a href="docs.html" class="hover:text-sentra-primary transition duration-300">Documentation</a>
+                <a href="terms.html" class="hover:text-sentra-primary transition duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentra - The Ultimate Discord Server Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Set up custom Tailwind colors inspired by Discord's dark theme
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'discord-bg': '#1e2124', /* Darker background */
+                        'discord-card': '#282b30', /* Slightly lighter card */
+                        'sentra-primary': '#7289da', /* Discord Blurple */
+                        'sentra-secondary': '#43b581', /* Success Green */
+                        'sentra-text': '#f6f6f7', /* Near white */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Style for the fade-in animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            will-change: opacity, transform;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-discord-bg text-sentra-text font-sans min-h-screen">
+
+    <header class="sticky top-0 z-50 bg-discord-card shadow-xl border-b border-sentra-primary/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg class="w-7 h-7 text-sentra-primary" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                </svg>
+                <h1 class="text-2xl font-bold text-white tracking-wider">Sentra</h1>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8 text-lg">
+                <a href="#features" class="hover:text-sentra-primary transition duration-300">Features</a>
+                <a href="#stats" class="hover:text-sentra-primary transition duration-300">Community</a>
+                <a href="#support" class="hover:text-sentra-primary transition duration-300">Support</a>
+            </nav>
+            
+            <div class="md:hidden">
+                <a href="https://discord.com/oauth2/authorize?client_id=1432828439034859615&permissions=8&scope=bot%20applications.commands" target="_blank"
+                    class="py-2 px-4 bg-sentra-secondary hover:bg-opacity-80 text-discord-card font-semibold rounded-lg shadow-md transition duration-300 transform hover:scale-105">
+                    Invite
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="py-24 md:py-40 text-center bg-discord-card/30">
+            <div class="max-w-4xl mx-auto px-4">
+                <h2 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                    <span class="text-sentra-primary">Sentra:</span> Centering Your Community
+                </h2>
+                <p class="text-xl md:text-2xl text-gray-400 mb-12">
+                    Sentra streamlines server management, enhances user engagement, and offers unique, powerful tools built for the modern Discord environment.
+                </p>
+                
+                <a id="inviteLink" href="https://discord.com/oauth2/authorize?client_id=1432828439034859615&permissions=8&scope=bot%20applications.commands" target="_blank"
+                    class="inline-block py-4 px-12 text-xl font-bold bg-sentra-secondary hover:bg-opacity-90 text-discord-card rounded-xl shadow-2xl shadow-sentra-secondary/50 transition duration-300 transform hover:scale-105 uppercase tracking-wider">
+                    Add Sentra to Server
+                </a>
+                
+                <button id="openCommandsModal"
+                    class="inline-block ml-4 py-4 px-12 text-xl font-bold border border-gray-600 text-sentra-text rounded-xl transition duration-300 hover:border-sentra-primary hover:text-sentra-primary">
+                    View Commands
+                </button>
+            </div>
+        </section>
+
+        <section id="features" class="py-16 md:py-24 bg-discord-bg fade-in-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 class="text-4xl font-bold text-center mb-16 text-white">Why Sentra is Essential</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="p-8 bg-discord-card rounded-xl shadow-lg border-t-4 border-sentra-primary hover:shadow-2xl transition duration-300">
+                        <svg class="w-12 h-12 text-sentra-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.276a11.95 11.95 0 010 17.552c-1.488 2.05-4.14 3.097-6.918 3.097H12c-2.778 0-5.43-1.047-6.918-3.097a11.95 11.95 0 010-17.552c1.488-2.05 4.14-3.097 6.918-3.097h.164c2.778 0 5.43 1.047 6.918 3.097z"></path></svg>
+                        <h4 class="text-2xl font-semibold mb-3">Precision Moderation</h4>
+                        <p class="text-gray-400">Automate warnings, mute rule-breakers, and log every action. Sentra keeps your server clean, professional, and compliant.</p>
+                    </div>
+
+                    <div class="p-8 bg-discord-card rounded-xl shadow-lg border-t-4 border-sentra-primary hover:shadow-2xl transition duration-300">
+                        <svg class="w-12 h-12 text-sentra-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <h4 class="2xl font-semibold mb-3">Custom Server Hubs</h4>
+                        <p class="text-gray-400">Advanced customizable embeds, persistent role reaction menus, and channel statistics to give your server a professional edge.</p>
+                    </div>
+
+                    <div class="p-8 bg-discord-card rounded-xl shadow-lg border-t-4 border-sentra-primary hover:shadow-2xl transition duration-300">
+                        <svg class="w-12 h-12 text-sentra-primary mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h4 class="2xl font-semibold mb-3">Keep Members Active</h4>
+                        <p class="text-gray-400">Daily reputation points, simple economy commands, and interactive polling to boost chat activity and member retention.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section id="stats" class="py-16 md:py-24 bg-discord-card border-t border-b border-gray-700/50 fade-in-section">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 class="text-4xl font-bold mb-12 text-white">Sentra's Growing Community</h3>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    
+                    <div class="p-4 rounded-xl shadow-inner bg-discord-bg">
+                        <div class="text-5xl font-extrabold text-sentra-secondary">18K+</div>
+                        <div class="text-lg text-gray-400 mt-2">Total Users</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl shadow-inner bg-discord-bg">
+                        <div class="text-5xl font-extrabold text-sentra-secondary">3.5K+</div>
+                        <div class="text-lg text-gray-400 mt-2">Active Servers</div>
+                    </div>
+                    
+                    <div class="p-4 rounded-xl shadow-inner bg-discord-bg">
+                        <div class="text-5xl font-extrabold text-sentra-secondary">24/7</div>
+                        <div class="text-lg text-gray-400 mt-2">Guaranteed Uptime</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl shadow-inner bg-discord-bg">
+                        <div class="text-5xl font-extrabold text-sentra-secondary">*commands</div>
+                        <div class="text-lg text-gray-400 mt-2">Star Prefix Ready</div>
+                    </div>
+                    
+                </div>
+                
+                <div class="mt-16">
+                    <h4 class="text-3xl font-semibold mb-6">Experience the difference Sentra makes.</h4>
+                    <a href="https://discord.com/oauth2/authorize?client_id=1432828439034859615&permissions=8&scope=bot%20applications.commands" target="_blank"
+                        class="inline-block py-3 px-8 text-lg font-semibold bg-sentra-primary hover:bg-opacity-90 text-white rounded-lg shadow-xl shadow-sentra-primary/50 transition duration-300 transform hover:scale-105">
+                        Start with Sentra Today
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <div id="commandsModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden transition-opacity duration-300 opacity-0" aria-modal="true" role="dialog">
+        <div class="bg-discord-card rounded-xl shadow-2xl w-full max-w-4xl m-4 md:m-0 max-h-[90vh] overflow-y-auto transform scale-95 transition-transform duration-300">
+            <div class="flex justify-between items-center p-6 border-b border-gray-700">
+                <h3 class="text-3xl font-bold text-sentra-primary">Sentra Command List (Prefix: <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-lg">*</code>)</h3>
+                <button id="closeCommandsModal" class="text-gray-400 hover:text-white transition">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+                
+                <div class="lg:col-span-1">
+                    <h4 class="text-xl font-semibold mb-3 text-sentra-secondary border-b border-gray-700 pb-1">🎲 Games</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*flipcoin &lt;amount&gt;</code> - Bet on a coin flip.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*blackjack &lt;amount&gt;</code> - Play against the dealer.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*slots &lt;amount&gt;</code> - Spin the slot machine.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*roulette &lt;amount&gt;</code> - Bet on number/color/range.</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-1">
+                    <h4 class="text-xl font-semibold mb-3 text-sentra-secondary border-b border-gray-700 pb-1">💰 Economy</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*balance</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*give</code> - Check/transfer money.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*daily</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*work</code> - Earn money.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*deposit</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*withdraw</code> - Manage bank.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*rob</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*beg</code> - Interactive commands.</li>
+                    </ul>
+                </div>
+                
+                <div class="lg:col-span-1">
+                    <h4 class="text-xl font-semibold mb-3 text-sentra-secondary border-b border-gray-700 pb-1">🛡️ Moderation (Mod Only)</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*kick</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*ban</code> - Server restrictions.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*warn</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*warnings</code> - Manage history.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*mute &lt;duration&gt;</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*unmute</code> - Timeout management.</li>
+                        <li><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*purge [1-99]</code> / <code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*setlog</code> - Utility.</li>
+                    </ul>
+                </div>
+
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <h4 class="text-xl font-semibold mb-3 text-sentra-primary mt-4 border-b border-gray-700 pb-1">⚙️ Admin & Utility</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-gray-300">
+                        <p><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*modlog &lt;@user&gt;</code> - View full user history.</p>
+                        <p><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*add &lt;@user&gt; &lt;amount&gt;</code> - ADMIN: Adjust user currency.</p>
+                        <p><code class="text-white bg-discord-bg px-2 py-0.5 rounded text-sm">*release &lt;@user&gt;</code> - ADMIN: Remove user from jail.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="p-6 text-center border-t border-gray-700">
+                <p class="text-gray-400">For full syntax, parameters, and cool-downs, please visit our <a href="docs.html" class="text-sentra-primary hover:underline">Documentation</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer id="support" class="bg-discord-bg py-8 mt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left md:flex justify-between items-center text-gray-400 text-sm">
+            <p>&copy; 2025 Sentra Bot. All rights reserved.</p>
+            <div class="mt-4 md:mt-0 space-x-6">
+                <a href="https://discord.gg/6tqvCmndry" target="_blank" class="hover:text-sentra-primary transition duration-300">Support Server</a>
+                <a href="docs.html" class="hover:text-sentra-primary transition duration-300">Documentation</a>
+                <a href="terms.html" class="hover:text-sentra-primary transition duration-300">Terms of Service</a>
+                <a href="privacy.html" class="hover:text-sentra-primary transition duration-300">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Discord Invite Link Configuration ---
+            const BOT_CLIENT_ID = "1432828439034859615"; 
+            const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${BOT_CLIENT_ID}&permissions=8&scope=bot%20applications.commands`;
+            
+            document.querySelectorAll('[href^="https://discord.com/oauth2/authorize"]').forEach(link => {
+                link.href = inviteUrl;
+            });
+            
+            // --- Modal Logic for Commands ---
+            const modal = document.getElementById('commandsModal');
+            const openButton = document.getElementById('openCommandsModal');
+            const closeButton = document.getElementById('closeCommandsModal');
+
+            function openModal() {
+                modal.classList.remove('hidden');
+                setTimeout(() => {
+                    modal.classList.add('opacity-100');
+                    modal.querySelector('.max-w-4xl').classList.remove('scale-95');
+                }, 10);
+            }
+
+            function closeModal() {
+                modal.classList.remove('opacity-100');
+                modal.querySelector('.max-w-4xl').classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+
+            if (openButton) openButton.addEventListener('click', openModal);
+            if (closeButton) closeButton.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal();
+                    }
+                });
+            }
+
+            // --- Scroll Animation Logic (Intersection Observer) ---
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    // Only apply the visible class when the element is intersecting (in view)
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Optional: stop observing once it's visible to save resources
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, {
+                // Configures when the observer callback should fire
+                rootMargin: "0px 0px -10% 0px" // Fire when 90% of the section is visible
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+
+            console.log("Sentra Website fully configured and ready to go public.");
+        });
+    </script>
+</body>
+</html>
